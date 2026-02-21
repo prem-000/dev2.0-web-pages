@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kalki Command Center - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "gold": "#D4AF37",
+                        "neon-blue": "#00f2ff",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(0, 242, 255, 0.5), 0 0 5px rgba(0, 242, 255, 0.8)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-dark text-slate-100 antialiased min-h-screen relative overflow-hidden">
+<!-- Cinematic Background -->
+<div class="fixed inset-0 z-0">
+<img alt="High tech tactical command center" class="w-full h-full object-cover blur-[20px] scale-110 opacity-40" data-alt="Blurred high-tech tactical command center background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkpMaPBb0yeWFldqjAJTGLL8sDOkVZzAqVSzaRjFr-ugc5V-a989q7fNHINCPgUuy8gcvJG0LHy0iGA5iR2FCcWFZkZtVqy7XlM4cdEfW-w24b2mkYy9Gup8Rx2FNQmLnoE2P8K-ZTGKgfjW5x9s30Y0O7ejL4HnvK_7IHe0GEr2vYr_EU8cBx-Dq-jpNWuO1DMlu6wKahjboVrDq12eluEdGhwnIyoIK18liNtYOPyVKdqfNHb-TmXh7YI4x1EsHosNDZkyQzn18"/>
+<div class="absolute inset-0 bg-black/70 bg-gradient-to-b from-transparent via-background-dark/80 to-background-dark"></div>
+</div>
+<!-- Main Content -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6">
+<!-- Header Branding -->
+<div class="mb-10 text-center animate-pulse">
+<div class="inline-flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-gold text-5xl">shield_lock</span>
+</div>
+<h1 class="text-white text-xs md:text-sm font-bold tracking-[0.4em] uppercase opacity-70 mb-2">KALKI COMMAND CENTER</h1>
+<div class="h-[1px] w-24 bg-gold mx-auto mb-2"></div>
+</div>
+<!-- Login Card -->
+<div class="glass-panel w-full max-w-md rounded-lg border border-gold/30 p-8 shadow-2xl relative overflow-hidden">
+<!-- Decorative corner accents -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-gold"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold"></div>
+<!-- Scanline effect placeholder (CSS only) -->
+<div class="scanline"></div>
+<div class="mb-8">
+<h2 class="text-white text-xl font-extrabold leading-tight tracking-wider text-center uppercase">IDENTITY VERIFICATION REQUIRED</h2>
+<p class="text-slate-400 text-xs text-center mt-2 font-medium tracking-wide">ACCESS RESTRICTED TO AUTHORIZED PERSONNEL ONLY</p>
+</div>
+<form class="space-y-6">
+<!-- Team ID Field -->
+<div class="space-y-2">
+<label class="block text-[10px] font-bold text-gold/80 tracking-widest uppercase ml-1">Team Identifier</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl group-focus-within:text-neon-blue transition-colors">fingerprint</span>
+<input class="w-full bg-black/40 border border-slate-700/50 rounded-lg py-4 pl-12 pr-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-gold/50 focus:border-gold/50 transition-all font-mono tracking-widest text-sm uppercase" placeholder="ENTER TEAM ID" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<label class="block text-[10px] font-bold text-gold/80 tracking-widest uppercase ml-1">Access Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl group-focus-within:text-neon-blue transition-colors">vpn_key</span>
+<input class="w-full bg-black/40 border border-slate-700/50 rounded-lg py-4 pl-12 pr-12 text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-gold/50 focus:border-gold/50 transition-all font-mono tracking-widest text-sm" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-gold transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-neon-blue text-background-dark font-black tracking-[0.2em] py-4 rounded-lg shadow-neon hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-3 uppercase text-sm mt-8" type="submit">
+<span class="material-symbols-outlined font-bold">login</span>
+                    ENTER COMMAND CENTER
+                </button>
+</form>
+<!-- Footer Links -->
+<div class="mt-8 flex flex-col items-center gap-4">
+<a class="text-gold/70 hover:text-gold text-[10px] font-bold tracking-widest uppercase transition-colors" href="#">
+                    Forgot Access Credentials?
+                </a>
+<div class="flex items-center gap-2 text-[9px] text-slate-500 uppercase tracking-widest">
+<span class="material-symbols-outlined text-[12px] text-green-500">verified_user</span>
+                    SECURE ENCRYPTED CONNECTION ACTIVE
+                </div>
+</div>
+</div>
+<!-- System Status Bar (Mobile Bottom) -->
+<div class="mt-12 w-full max-w-xs flex justify-between px-4 text-[10px] text-slate-600 font-bold tracking-tighter uppercase">
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                SYSTEMS: ONLINE
+            </div>
+<div>VER: 4.2.0-ALFA</div>
+<div class="flex items-center gap-1">
+                LATENCY: 14MS
+                <span class="material-symbols-outlined text-[10px]">signal_cellular_alt</span>
+</div>
+</div>
+</main>
+<!-- Overlay HUD Elements -->
+<div class="pointer-events-none fixed inset-0 z-20">
+<!-- Top Left HUD -->
+<div class="absolute top-8 left-8 border-l border-t border-gold/20 w-16 h-16 hidden md:block"></div>
+<div class="absolute top-10 left-10 text-gold/20 text-[8px] font-mono leading-none hidden md:block">
+            LAT: 28.6139° N<br/>
+            LONG: 77.2090° E<br/>
+            AZIMUTH: 184.2°
+        </div>
+<!-- Bottom Right HUD -->
+<div class="absolute bottom-8 right-8 border-r border-b border-gold/20 w-16 h-16 hidden md:block"></div>
+<div class="absolute bottom-10 right-10 text-gold/20 text-[8px] font-mono text-right leading-none hidden md:block">
+            ENCRYPTION: AES-256<br/>
+            PROTOCOL: KALKI-V3<br/>
+            STATUS: STANDBY
+        </div>
+</div>
+</body></html>

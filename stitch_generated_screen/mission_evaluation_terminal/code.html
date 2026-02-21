@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mission Evaluation Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#D4AF37", // Gold as primary for this terminal
+                        "neon-blue": "#00E0FF",
+                        "panel-bg": "#141B2D",
+                        "terminal-bg": "#0B0F1A",
+                        "background-light": "#0B0F1A", // Keeping it dark even in light mode for tactical feel
+                        "background-dark": "#0B0F1A",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0F1A;
+            color: #E2E8F0;
+            font-family: 'Public Sans', sans-serif;
+        }
+        .neon-glow {
+            text-shadow: 0 0 8px rgba(0, 224, 255, 0.6);
+        }
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .panel-gradient {
+            background: linear-gradient(145deg, #141B2D 0%, #0B0F1A 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-terminal-bg group/design-root overflow-x-hidden max-w-md mx-auto border-x border-slate-800">
+<!-- Header Hub -->
+<div class="flex items-center bg-panel-bg p-4 border-b border-primary/20 justify-between sticky top-0 z-50">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div class="flex flex-col items-center">
+<h2 class="text-primary text-xs font-black tracking-widest uppercase">KALKI COMMAND CENTER</h2>
+<h3 class="text-white text-sm font-bold leading-tight tracking-[-0.015em]">MISSION EVALUATION TERMINAL</h3>
+</div>
+<div class="flex w-10 items-center justify-end">
+<div class="text-neon-blue text-xs font-mono font-bold animate-pulse">
+                    14:42:09
+                </div>
+</div>
+</div>
+<!-- Section 1: Team Intelligence -->
+<div class="px-4 pt-6 pb-2">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm">analytics</span>
+<h3 class="text-primary text-xs font-bold uppercase tracking-widest">TEAM INTELLIGENCE</h3>
+</div>
+<div class="panel-gradient gold-border rounded-lg p-4 shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-tighter">UNIT DESIGNATION</p>
+<p class="text-white text-lg font-extrabold">Alpha-Kalki 01</p>
+</div>
+<div class="bg-neon-blue/10 border border-neon-blue/30 px-2 py-1 rounded">
+<p class="text-neon-blue text-[10px] font-bold uppercase">STATUS: ACTIVE</p>
+</div>
+</div>
+<div class="border-t border-slate-700/50 pt-3 flex flex-col gap-1">
+<p class="text-slate-400 text-[10px] font-bold uppercase tracking-tighter">OBJECTIVE</p>
+<p class="text-slate-200 text-sm leading-relaxed">Urban Grid Optimization: Neural Traffic Rerouting Protocol v4.0</p>
+</div>
+</div>
+</div>
+<!-- Section 2: Submission Uplink -->
+<div class="px-4 py-2">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm">cloud_upload</span>
+<h3 class="text-primary text-xs font-bold uppercase tracking-widest">SUBMISSION UPLINK</h3>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<a class="flex items-center justify-center gap-2 bg-slate-800/50 hover:bg-slate-800 border border-slate-700 rounded-lg p-3 transition-colors" href="#">
+<span class="material-symbols-outlined text-neon-blue text-lg">code</span>
+<span class="text-white text-xs font-bold uppercase">Repository</span>
+</a>
+<a class="flex items-center justify-center gap-2 bg-slate-800/50 hover:bg-slate-800 border border-slate-700 rounded-lg p-3 transition-colors" href="#">
+<span class="material-symbols-outlined text-neon-blue text-lg">terminal</span>
+<span class="text-white text-xs font-bold uppercase">Live Demo</span>
+</a>
+</div>
+</div>
+<!-- Section 3: Scoring Module -->
+<div class="px-4 py-2">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm">monitoring</span>
+<h3 class="text-primary text-xs font-bold uppercase tracking-widest">SCORING MODULE</h3>
+</div>
+<div class="panel-gradient gold-border rounded-lg p-4 flex flex-col gap-4">
+<!-- Innovation -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<label class="text-slate-400 text-[10px] font-bold uppercase block mb-1">Innovation</label>
+<input class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+<div class="w-12 h-10 bg-slate-900 border border-slate-700 rounded flex items-center justify-center">
+<input class="bg-transparent border-none text-neon-blue font-bold text-center w-full focus:ring-0 p-0 text-sm" type="text" value="85"/>
+</div>
+</div>
+<!-- Efficiency -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<label class="text-slate-400 text-[10px] font-bold uppercase block mb-1">Efficiency</label>
+<input class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+<div class="w-12 h-10 bg-slate-900 border border-slate-700 rounded flex items-center justify-center">
+<input class="bg-transparent border-none text-neon-blue font-bold text-center w-full focus:ring-0 p-0 text-sm" type="text" value="92"/>
+</div>
+</div>
+<!-- Impact -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex-1">
+<label class="text-slate-400 text-[10px] font-bold uppercase block mb-1">Impact</label>
+<input class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+<div class="w-12 h-10 bg-slate-900 border border-slate-700 rounded flex items-center justify-center">
+<input class="bg-transparent border-none text-neon-blue font-bold text-center w-full focus:ring-0 p-0 text-sm" type="text" value="78"/>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-slate-700/50 flex justify-between items-center">
+<span class="text-slate-400 text-xs font-bold uppercase">Tactical Composite Score</span>
+<span class="text-2xl font-black text-neon-blue neon-glow tracking-tighter">255 / 300</span>
+</div>
+</div>
+</div>
+<!-- Section 4: Evaluator Suggestions -->
+<div class="px-4 py-2 mb-8">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm">edit_note</span>
+<h3 class="text-primary text-xs font-bold uppercase tracking-widest">STRATEGIC RECOMMENDATIONS</h3>
+</div>
+<div class="panel-gradient gold-border rounded-lg p-1">
+<textarea class="w-full h-32 bg-slate-900/50 border-none rounded-md text-slate-200 text-sm focus:ring-1 focus:ring-primary/50 placeholder:text-slate-600 font-mono" placeholder="Enter Tactical Feedback..."></textarea>
+</div>
+<p class="text-slate-500 text-[10px] mt-2 italic">* Feedback will be uplinked directly to Unit Alpha-Kalki 01 command deck.</p>
+</div>
+<!-- Bottom NavBar & Finalize Action -->
+<div class="mt-auto">
+<div class="px-4 pb-6">
+<button class="w-full bg-primary hover:bg-yellow-600 text-black font-black py-4 rounded-lg flex items-center justify-center gap-2 transition-all transform active:scale-[0.98] shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+<span class="material-symbols-outlined font-bold">send</span>
+<span class="uppercase tracking-widest">DEPLOY EVALUATION</span>
+</button>
+</div>
+<!-- Nav Bar -->
+<div class="flex gap-2 border-t border-slate-800 bg-panel-bg px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-1">target</span>
+</div>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</body></html>

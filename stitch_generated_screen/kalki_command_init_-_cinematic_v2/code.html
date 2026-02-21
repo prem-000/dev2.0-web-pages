@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KALKI COMMAND INIT | DevFest 2.0</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kalkiGold: '#dfb82a',
+            kalkiDark: '#0a0a0a',
+            kalkiGray: '#1a1a1a',
+            neonBlue: '#00f2ff',
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+          },
+          animation: {
+            'glow-pulse': 'glow-pulse 3s infinite ease-in-out',
+            'spin-slow': 'spin 12s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            'glow-pulse': {
+              '0%, 100%': { opacity: 0.8, filter: 'drop-shadow(0 0 5px #dfb82a)' },
+              '50%': { opacity: 1, filter: 'drop-shadow(0 0 20px #dfb82a)' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-animations">
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
+    }
+    .gold-glow {
+      animation: glow-pulse 3s infinite ease-in-out;
+    }
+    .text-glow-gold {
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+    }
+    .neon-blue-glow-flicker {
+      animation: flicker 2s infinite;
+    }
+    .hero-overlay-dark {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+    }
+    .scanline {
+      width: 100%;
+      height: 2px;
+      background: rgba(212, 175, 55, 0.1);
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      animation: scan 8s linear infinite;
+    }
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+  </style>
+</head>
+<body class="bg-kalkiDark text-white font-sans selection:bg-kalkiGold selection:text-black overflow-x-hidden">
+<!-- BEGIN: HeroSection -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-12 text-center overflow-hidden" id="hero">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="Kalki Background" class="w-full h-full object-cover opacity-60" src="{{DATA:IMAGE:IMAGE_38}}"/>
+<div class="absolute inset-0 hero-overlay-dark"></div>
+<div class="scanline"></div>
+</div>
+<!-- Content -->
+<div class="relative z-10 w-full max-w-md flex flex-col items-center">
+<!-- Animated Gold Logo/Glyph -->
+<div class="mb-6 relative">
+<div class="absolute inset-0 bg-kalkiGold opacity-20 blur-2xl rounded-full"></div>
+<img alt="Kalki Glyph" class="w-32 h-48 object-contain animate-float drop-shadow-[0_0_15px_rgba(223,184,42,0.5)] w-64 h-auto animate-glow-pulse" src="{{DATA:IMAGE:IMAGE_6}}"/>
+</div>
+<h1 class="text-4xl md:text-5xl font-bold tracking-tighter text-glow-gold uppercase mb-2 tracking-[0.15em]">
+        KALKI COMMAND INIT
+      </h1>
+<p class="text-kalkiGold text-sm tracking-[0.2em] font-medium mb-12 opacity-80">DEVFEST 2.0 PROTOCOL</p>
+<!-- Countdown Timer -->
+<div class="grid grid-cols-4 gap-2 w-full mb-16 neon-blue-glow-flicker" data-purpose="countdown-container">
+<div class="flex flex-col items-center bg-black/40 border border-kalkiGold/30 p-3 rounded-lg backdrop-blur-sm">
+<span class="text-2xl font-bold text-neonBlue">04</span>
+<span class="text-[10px] uppercase tracking-widest opacity-60">Days</span>
+</div>
+<div class="flex flex-col items-center bg-black/40 border border-kalkiGold/30 p-3 rounded-lg backdrop-blur-sm">
+<span class="text-2xl font-bold text-neonBlue">12</span>
+<span class="text-[10px] uppercase tracking-widest opacity-60">Hrs</span>
+</div>
+<div class="flex flex-col items-center bg-black/40 border border-kalkiGold/30 p-3 rounded-lg backdrop-blur-sm">
+<span class="text-2xl font-bold text-neonBlue">30</span>
+<span class="text-[10px] uppercase tracking-widest opacity-60">Min</span>
+</div>
+<div class="flex flex-col items-center bg-black/40 border border-kalkiGold/30 p-3 rounded-lg backdrop-blur-sm">
+<span class="text-2xl font-bold text-neonBlue">15</span>
+<span class="text-[10px] uppercase tracking-widest opacity-60">Sec</span>
+</div>
+</div>
+<!-- Main CTAs -->
+<div class="flex flex-col w-full gap-4">
+<button class="w-full py-4 bg-kalkiDark border-2 border-kalkiGold text-kalkiGold font-bold uppercase tracking-widest rounded-md gold-glow transition-transform active:scale-95 hover:bg-kalkiGold hover:text-black">
+          ENTER PARTICIPANT PORTAL
+        </button>
+<button class="w-full py-4 bg-transparent border-2 border-kalkiGold text-kalkiGold font-bold uppercase tracking-widest rounded-md hover:bg-kalkiGold/10 transition-all active:scale-95">
+          ENTER ADMIN PORTAL
+        </button>
+</div>
+</div>
+<!-- Bottom Scroll Indicator -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+<svg class="w-6 h-6 text-kalkiGold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: MissionBriefing -->
+<section class="py-20 px-6 bg-kalkiDark relative" id="about">
+<div class="absolute inset-0 z-0 opacity-10"><img alt="Background Detail" class="w-full h-full object-cover" src="{{DATA:IMAGE:IMAGE_2}}"/></div><div class="max-w-md mx-auto relative z-10">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-[1px] flex-grow bg-kalkiGold/30"></div>
+<h2 class="text-kalkiGold uppercase tracking-widest text-sm font-semibold">Mission Briefing</h2>
+<div class="h-[1px] flex-grow bg-kalkiGold/30"></div>
+</div>
+<div class="border-l-2 border-kalkiGold/50 pl-6 space-y-4 bg-black/20 p-6 backdrop-blur-sm rounded-r-lg">
+<p class="text-xl font-medium leading-relaxed italic text-white/90">
+          "DevFest 2.0: A Kalki-inspired innovation hackathon. Forge the future."
+        </p>
+<p class="text-sm text-white/60 leading-relaxed">
+          The complex systems of the 29th century demand evolution. Your task is to architect solutions that transcend the limitations of the present era.
+        </p>
+</div>
+<div class="mt-12 grid grid-cols-2 gap-4">
+<img alt="Command Center View" class="rounded border border-white/10 grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDec5lh6uB2q466cFgXoGeAq56S73Hm6wcxKZIpIqMwdIa9zav7anfnLWgam3dAgTUFQOA9UG-qP1zWiMSdNX18vJSa9Fa-Dsrvq7SwaidAHJ3-lhu1B1EOwo8e_iOByZFEJxA65t3RbhKScreeZ8k0o-6tPJreouHTdyTQv8Amsxzm17SM5evZLIKk1r92Ge2NwBXOXUr3J9dtlqBqIKlJRgRMGuwWM8G9iBowhDHoyiQxAoRKuJ6IDnSrEobap_M2geliDNyjd-A"/>
+<img alt="System Data" class="rounded border border-white/10 grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMLorhDDB0gXcvXEZL5bziuVREaWfMZwado6vm7c8CXRONNDG3D-9QLH6r-T_YwOLG0UXEtdzjDd0P3LQsDU6JZqpmX3ZUz80crNRPBqZw0CP9IB9Qs3toioeY9EIjvRs5q1v6h1wv2MBPUJIW610IkRQS46C9uIfyMagvUH_GtB3onkng5I8ZqCzp7UuDcuvwmY9v7EtoKKFAJ4Etjrg5CPttQNA0dzaJ54bgsZ6x3EhWK-TD1sxQz-PZx8r80EgZQXBoFSm4Lcs"/>
+</div>
+</div>
+</section>
+<!-- END: MissionBriefing -->
+<!-- BEGIN: TimelineSection -->
+<section class="py-20 px-6 bg-kalkiGray/30" id="timeline">
+<div class="max-w-md mx-auto">
+<h2 class="text-2xl font-bold uppercase tracking-widest mb-12 text-center text-kalkiGold">Deployment Timeline</h2>
+<div class="relative space-y-12">
+<!-- Vertical Line -->
+<div class="absolute left-4 top-0 bottom-0 w-[1px] bg-white/10"></div>
+<!-- Timeline Items -->
+<!-- Item 1: Done -->
+<div class="relative flex items-center pl-10">
+<div class="absolute left-[11px] w-[10px] h-[10px] rounded-full bg-kalkiGold"></div>
+<div>
+<h3 class="font-bold text-white/40 line-through">Registration</h3>
+<p class="text-xs text-white/30 uppercase">Status: COMPLETED</p>
+</div>
+</div>
+<!-- Item 2: Active -->
+<div class="relative flex items-center pl-10">
+<div class="absolute left-[7px] w-[18px] h-[18px] rounded-full bg-neonBlue neon-blue-glow"></div>
+<div>
+<h3 class="font-bold text-white text-lg">Problem Selection</h3>
+<p class="text-xs text-neonBlue uppercase font-semibold">Status: ACTIVE NOW</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative flex items-center pl-10">
+<div class="absolute left-[11px] w-[10px] h-[10px] rounded-full bg-white/20"></div>
+<div>
+<h3 class="font-bold text-white/60">Development Phase</h3>
+<p class="text-xs text-white/40 uppercase">Status: STANDBY</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="relative flex items-center pl-10">
+<div class="absolute left-[11px] w-[10px] h-[10px] rounded-full bg-white/20"></div>
+<div>
+<h3 class="font-bold text-white/60">Submission</h3>
+<p class="text-xs text-white/40 uppercase">Status: ENCRYPTED</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="relative flex items-center pl-10">
+<div class="absolute left-[11px] w-[10px] h-[10px] rounded-full bg-white/20"></div>
+<div>
+<h3 class="font-bold text-white/60">Judging &amp; Results</h3>
+<p class="text-xs text-white/40 uppercase">Status: PENDING</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TimelineSection -->
+<!-- BEGIN: MainFooter -->
+<footer class="py-12 border-t border-kalkiGold/10 flex flex-col items-center justify-center space-y-4">
+<div class="flex space-x-6 mb-4">
+<div class="w-8 h-8 rounded-full border border-kalkiGold/20 flex items-center justify-center opacity-50">
+<span class="text-[10px] text-kalkiGold">01</span>
+</div>
+<div class="w-8 h-8 rounded-full border border-kalkiGold/20 flex items-center justify-center opacity-50">
+<span class="text-[10px] text-kalkiGold">02</span>
+</div>
+<div class="w-8 h-8 rounded-full border border-kalkiGold/20 flex items-center justify-center opacity-50">
+<span class="text-[10px] text-kalkiGold">03</span>
+</div>
+</div>
+<p class="text-kalkiGold text-[10px] uppercase tracking-[0.4em] font-medium opacity-70">
+      KALKI COMMAND CENTER © 2026
+    </p>
+<div class="text-[8px] text-white/20 uppercase tracking-widest">
+      Secure Link Established // 2898 AD Protocol
+    </div>
+</footer>
+<!-- END: MainFooter -->
+<script data-purpose="timer-logic">
+    // Simple script to slightly randomize or update timer if needed for visual flair
+    // Actual countdown logic would go here.
+    console.log("Kalki Command Initialization Sequence... Success.");
+  </script>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kalki Command Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1a120e",
+                        "neon-blue": "#00f3ff",
+                        "gold-accent": "#d4af37",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .tech-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(236, 91, 19, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .glow-blue {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .glow-gold {
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col tech-grid overflow-x-hidden">
+<!-- Header -->
+<header class="border-b border-gold-accent/20 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+<div class="flex items-center justify-between max-w-5xl mx-auto w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<div>
+<h1 class="text-sm font-bold tracking-[0.2em] text-slate-400 uppercase">Kalki Command Center</h1>
+<h2 class="text-xl font-extrabold tracking-tight text-slate-100">COMMAND DASHBOARD</h2>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="text-[10px] font-bold tracking-widest text-emerald-400 uppercase">System Live</span>
+</div>
+<p class="text-xs text-slate-500 font-medium tracking-tighter">SECURE CONNECTION: ALPHA-7</p>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-5xl mx-auto p-4 space-y-6">
+<!-- Team Identity & Status -->
+<section class="bg-primary/5 border border-primary/20 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-6 w-full md:w-auto">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-orange-600 rounded-xl blur opacity-25"></div>
+<div class="relative h-20 w-20 bg-background-dark border border-primary/30 rounded-xl overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80" data-alt="Futuristic orange and black team insignia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgcfdjwiISeI1J3bSpSAU2Nv8QZnc8e38YWo6BSjCsGP5AGymYrbIpbVQSQoJrqtX-ltnrvFSiUsf2fg8NtAWaz8yvlyBpFqRyPp_u9j5F7ZTj-DqNhpklvDGhCcD58IWDi4MabK1VqvlGlTemJqkioBjh89sJuwYZV_uhLCWTdTZPVPXyNNuIVFsqWMuvy-IPi_lObNRMlayofw9nEkDxJgFPPQ7vY0J1GnXmACycDMADRtlOr9hWqfWCTL-TRLmWC2UfMdZ56fI"/>
+</div>
+</div>
+<div>
+<p class="text-xs font-bold text-primary tracking-[0.2em] uppercase">Participant Identity</p>
+<h3 class="text-2xl font-black text-slate-100 tracking-tight">TEAM ALPHA-6</h3>
+<div class="flex gap-4 mt-1">
+<span class="text-xs font-medium text-slate-400">Rank: #14</span>
+<span class="text-xs font-medium text-slate-400">Intel level: 4</span>
+</div>
+</div>
+</div>
+<div class="h-px md:h-12 w-full md:w-px bg-gold-accent/20"></div>
+<div class="flex flex-col items-center md:items-end">
+<p class="text-xs font-bold text-slate-500 tracking-[0.2em] uppercase mb-1">Mission Status</p>
+<div class="px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
+<span class="text-emerald-400 text-sm font-bold tracking-wider">ACTIVE &amp; SYNCED</span>
+</div>
+</div>
+</section>
+<!-- Announcements Ticker -->
+<section class="relative bg-background-dark border-y border-gold-accent/20 py-2 overflow-hidden flex items-center">
+<div class="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background-dark to-transparent z-10 flex items-center px-4">
+<span class="material-symbols-outlined text-neon-blue text-sm">campaign</span>
+</div>
+<div class="marquee flex gap-12 items-center">
+<span class="text-neon-blue font-bold text-sm tracking-widest glow-blue uppercase">
+                        [INTEL UPDATE] New mission parameters uploaded for Phase 2. Ensure all biometric scans are complete before 14:00.
+                    </span>
+<span class="text-neon-blue font-bold text-sm tracking-widest glow-blue uppercase">
+                        [ALERT] Server maintenance scheduled for sector G-9. Connectivity might flicker. Stay alert.
+                    </span>
+<span class="text-neon-blue font-bold text-sm tracking-widest glow-blue uppercase">
+                        [BROADCAST] Team Delta-4 has secured the first objective. Competition intensity rising.
+                    </span>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Selection Countdown -->
+<div class="lg:col-span-2 space-y-6">
+<section class="bg-background-dark border border-gold-accent/30 rounded-xl p-8 flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gold-accent/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h4 class="text-gold-accent text-sm font-bold tracking-[0.3em] uppercase mb-6">T-Minus to Problem Selection</h4>
+<div class="flex gap-4 items-center">
+<div class="flex flex-col items-center">
+<span class="text-5xl md:text-7xl font-black text-gold-accent glow-gold tracking-tighter">02</span>
+<span class="text-[10px] font-bold text-slate-500 tracking-widest mt-2">HOURS</span>
+</div>
+<span class="text-4xl font-light text-gold-accent/50 mb-6">:</span>
+<div class="flex flex-col items-center">
+<span class="text-5xl md:text-7xl font-black text-gold-accent glow-gold tracking-tighter">48</span>
+<span class="text-[10px] font-bold text-slate-500 tracking-widest mt-2">MINUTES</span>
+</div>
+<span class="text-4xl font-light text-gold-accent/50 mb-6">:</span>
+<div class="flex flex-col items-center">
+<span class="text-5xl md:text-7xl font-black text-gold-accent glow-gold tracking-tighter">14</span>
+<span class="text-[10px] font-bold text-slate-500 tracking-widest mt-2">SECONDS</span>
+</div>
+</div>
+<div class="mt-8 flex gap-2 w-full max-w-xs">
+<div class="h-1 flex-1 bg-gold-accent/20 rounded-full overflow-hidden">
+<div class="h-full bg-gold-accent w-2/3 shadow-[0_0_8px_#d4af37]"></div>
+</div>
+</div>
+</section>
+<!-- Quick Links Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<a class="group relative flex items-center justify-between p-5 bg-primary rounded-xl overflow-hidden hover:scale-[1.02] transition-transform" href="#">
+<div class="relative z-10">
+<p class="text-[10px] font-bold text-white/70 tracking-widest uppercase mb-1">Access Required</p>
+<h5 class="text-lg font-bold text-white tracking-tight">PROBLEM SELECTION</h5>
+</div>
+<span class="material-symbols-outlined text-white text-3xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute -right-4 -bottom-4 rotate-12 opacity-10">
+<span class="material-symbols-outlined text-8xl text-white">grid_view</span>
+</div>
+</a>
+<a class="group flex items-center justify-between p-5 bg-background-dark border border-slate-700 rounded-xl hover:border-primary/50 transition-colors" href="#">
+<div>
+<p class="text-[10px] font-bold text-slate-500 tracking-widest uppercase mb-1">Collaboration Hub</p>
+<h5 class="text-lg font-bold text-slate-100 tracking-tight">TEAM WORKSPACE</h5>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">group</span>
+</a>
+</div>
+</div>
+<!-- Active Mission Stage Tracker -->
+<aside class="space-y-4">
+<div class="bg-background-dark border border-slate-800 rounded-xl p-6 h-full">
+<h4 class="text-xs font-bold text-slate-400 tracking-[0.2em] uppercase mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-neon-blue">route</span>
+                            Mission Roadmap
+                        </h4>
+<div class="space-y-0 relative">
+<!-- Roadmap Line -->
+<div class="absolute left-3 top-3 bottom-3 w-px bg-slate-800"></div>
+<!-- Stage 1 -->
+<div class="relative pl-10 pb-10">
+<div class="absolute left-1.5 top-1.5 size-3 rounded-full bg-slate-700"></div>
+<h5 class="text-sm font-bold text-slate-500 tracking-wide uppercase">Stage 01: Briefing</h5>
+<p class="text-xs text-slate-600 mt-1">Status: COMPLETED</p>
+</div>
+<!-- Stage 2 - ACTIVE -->
+<div class="relative pl-10 pb-10 group">
+<div class="absolute left-0 top-0 size-6 rounded-full border border-neon-blue/50 flex items-center justify-center bg-background-dark">
+<div class="size-2.5 rounded-full bg-neon-blue shadow-[0_0_8px_#00f3ff]"></div>
+</div>
+<h5 class="text-sm font-black text-neon-blue glow-blue tracking-wide uppercase">Stage 02: Selection</h5>
+<p class="text-xs text-neon-blue/80 mt-1">Status: IN PROGRESS</p>
+<div class="mt-3 p-3 bg-neon-blue/5 border border-neon-blue/20 rounded-lg">
+<p class="text-[10px] text-slate-300 font-medium leading-relaxed">Teams must finalize their problem selection before the T-minus clock hits zero.</p>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="relative pl-10 pb-10">
+<div class="absolute left-1.5 top-1.5 size-3 rounded-full bg-slate-800"></div>
+<h5 class="text-sm font-bold text-slate-700 tracking-wide uppercase">Stage 03: Development</h5>
+<p class="text-xs text-slate-800 mt-1">Status: LOCKED</p>
+</div>
+<!-- Stage 4 -->
+<div class="relative pl-10">
+<div class="absolute left-1.5 top-1.5 size-3 rounded-full bg-slate-800"></div>
+<h5 class="text-sm font-bold text-slate-700 tracking-wide uppercase">Stage 04: Submission</h5>
+<p class="text-xs text-slate-800 mt-1">Status: LOCKED</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Detailed Intel Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 bg-background-dark/50 border border-slate-800 rounded-xl">
+<span class="material-symbols-outlined text-primary mb-2">database</span>
+<h6 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Global Files</h6>
+<p class="text-xl font-bold text-slate-200 mt-1">128 MB <span class="text-xs text-slate-500 font-normal">Encrypted</span></p>
+</div>
+<div class="p-4 bg-background-dark/50 border border-slate-800 rounded-xl">
+<span class="material-symbols-outlined text-gold-accent mb-2">military_tech</span>
+<h6 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Command Points</h6>
+<p class="text-xl font-bold text-slate-200 mt-1">450 <span class="text-xs text-slate-500 font-normal">PTS</span></p>
+</div>
+<div class="p-4 bg-background-dark/50 border border-slate-800 rounded-xl">
+<span class="material-symbols-outlined text-neon-blue mb-2">router</span>
+<h6 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Network Speed</h6>
+<p class="text-xl font-bold text-slate-200 mt-1">0.8 <span class="text-xs text-slate-500 font-normal">Gbps</span></p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 z-50 bg-background-dark/95 backdrop-blur-md border-t border-gold-accent/20 px-4 pb-4 pt-3">
+<div class="max-w-md mx-auto flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="text-primary flex h-8 items-center justify-center p-1 rounded-lg bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<p class="text-primary text-[10px] font-bold tracking-widest uppercase">Home</p>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="text-slate-500 group-hover:text-slate-300 flex h-8 items-center justify-center transition-colors">
+<span class="material-symbols-outlined">target</span>
+</div>
+<p class="text-slate-500 group-hover:text-slate-300 text-[10px] font-bold tracking-widest uppercase">Missions</p>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="text-slate-500 group-hover:text-slate-300 flex h-8 items-center justify-center transition-colors">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<p class="text-slate-500 group-hover:text-slate-300 text-[10px] font-bold tracking-widest uppercase">Intel</p>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="text-slate-500 group-hover:text-slate-300 flex h-8 items-center justify-center transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<p class="text-slate-500 group-hover:text-slate-300 text-[10px] font-bold tracking-widest uppercase">Profile</p>
+</a>
+</div>
+</nav>
+<!-- Decorative elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-20 overflow-hidden -z-10">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-neon-blue/10 rounded-full blur-[120px]"></div>
+</div>
+</div>
+</body></html>

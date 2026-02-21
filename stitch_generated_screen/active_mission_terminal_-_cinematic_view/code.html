@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Mission Deployment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13", // Alert/Action Orange
+                        "accent-gold": "#D4AF37",
+                        "neon-blue": "#00E0FF",
+                        "deep-navy": "#0B0F1A",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0B0F1A",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 224, 255, 0.1);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 224, 255, 0.1);
+            position: absolute;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 224, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #00E0FF;
+            border-radius: 2px;
+        }
+        .terminal-text {
+            text-shadow: 0 0 8px rgba(0, 224, 255, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex justify-center">
+<!-- Mobile Screen Container -->
+<div class="relative w-full max-w-md bg-deep-navy min-h-screen flex flex-col overflow-hidden border-x border-neon-blue/20">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-20 left-10 w-64 h-64 bg-neon-blue/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-40 right-10 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Header -->
+<header class="relative z-20 px-6 pt-8 pb-4 border-b border-neon-blue/20 bg-deep-navy/80 backdrop-blur-md">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] tracking-[0.2em] text-neon-blue font-bold uppercase terminal-text">Terminal Status: Online</span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] text-primary font-bold">REC</span>
+</span>
+</div>
+<h1 class="text-2xl font-black tracking-tighter text-slate-100 uppercase italic">Active Mission Deployment</h1>
+<div class="mt-4 flex items-center gap-3">
+<div class="p-2 bg-neon-blue/10 rounded-lg border border-neon-blue/30">
+<span class="material-symbols-outlined text-neon-blue text-xl">terminal</span>
+</div>
+<div>
+<h2 class="text-accent-gold text-sm font-bold tracking-widest uppercase">Mission: Neural Breach</h2>
+<p class="text-[10px] text-slate-400">OPERATIVE ID: ALPHA-9 // SECTOR 7G</p>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 overflow-y-auto custom-scrollbar px-6 py-6 space-y-6">
+<!-- Hero Visual -->
+<div class="relative rounded-xl overflow-hidden border border-neon-blue/30 aspect-video">
+<img alt="Cyberpunk high-tech server room background" class="w-full h-full object-cover opacity-60" data-alt="Digital grid lines with glowing blue data nodes" src="{{DATA:IMAGE:IMAGE_10}}"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<div class="text-[10px] text-neon-blue font-bold mb-1">DATA PACKET INTERCEPT</div>
+<div class="h-1 w-32 bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-neon-blue w-2/3 shadow-[0_0_8px_#00E0FF]"></div>
+</div>
+</div>
+<span class="text-[10px] text-accent-gold font-mono">LATENCY: 12ms</span>
+</div>
+</div>
+<!-- Mission Briefing -->
+<section class="glass-panel p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-accent-gold text-sm">description</span>
+<h3 class="text-xs font-bold text-accent-gold uppercase tracking-widest">Mission Briefing</h3>
+</div>
+<div class="h-32 overflow-y-auto custom-scrollbar pr-2 text-xs leading-relaxed text-slate-300 font-light space-y-2">
+<p><span class="text-neon-blue font-bold">OBJECTIVE:</span> Intercept and decrypt the encrypted data packets from the central hub. Neutralize firewall protocols by implementing a resilient architecture.</p>
+<p><span class="text-neon-blue font-bold">REQUIREMENTS:</span> 
+                        1. Real-time synchronization using WebSocket protocols. 
+                        2. Zero-latency response times for edge computing nodes. 
+                        3. Secure PostgreSQL backend with AES-256 encryption.
+                    </p>
+<p>Deploy the solution within the 24-hour window. Failure is not an option. Keep the uplink secure at all times.</p>
+</div>
+</section>
+<!-- Tech Stack -->
+<section>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-accent-gold text-sm">settings_input_component</span>
+<h3 class="text-xs font-bold text-accent-gold uppercase tracking-widest">Authorized Tech Stack</h3>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex flex-col items-center justify-center p-3 rounded-lg border border-neon-blue/20 bg-neon-blue/5">
+<span class="material-symbols-outlined text-neon-blue mb-1">javascript</span>
+<span class="text-[10px] font-bold text-slate-200 uppercase">React</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg border border-neon-blue/20 bg-neon-blue/5">
+<span class="material-symbols-outlined text-neon-blue mb-1">bolt</span>
+<span class="text-[10px] font-bold text-slate-200 uppercase">FastAPI</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg border border-neon-blue/20 bg-neon-blue/5">
+<span class="material-symbols-outlined text-neon-blue mb-1">database</span>
+<span class="text-[10px] font-bold text-slate-200 uppercase">Postgres</span>
+</div>
+</div>
+</section>
+<!-- Submission Area -->
+<section class="space-y-4 pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-gold text-sm">upload_file</span>
+<h3 class="text-xs font-bold text-accent-gold uppercase tracking-widest">Deployment Uplink</h3>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1 tracking-wider">Specific Tech Stack</label>
+<div class="relative">
+<input class="w-full bg-deep-navy border border-neon-blue/20 rounded-lg py-3 px-4 text-sm text-neon-blue placeholder:text-slate-700 focus:ring-1 focus:ring-accent-gold focus:border-accent-gold transition-all outline-none" placeholder="e.g. Docker, Redis, Kubernetes" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-700 text-lg">terminal</span>
+</div>
+</div><div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1 tracking-wider">Encrypted Repo Link</label>
+<div class="relative">
+<input class="w-full bg-deep-navy border border-neon-blue/20 rounded-lg py-3 px-4 text-sm text-neon-blue placeholder:text-slate-700 focus:ring-1 focus:ring-accent-gold focus:border-accent-gold transition-all outline-none" placeholder="https://github.com/org/mission-neural-breach" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-700 text-lg">link</span>
+</div>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1 tracking-wider">Live Demo Uplink URL</label>
+<div class="relative">
+<input class="w-full bg-deep-navy border border-neon-blue/20 rounded-lg py-3 px-4 text-sm text-neon-blue placeholder:text-slate-700 focus:ring-1 focus:ring-accent-gold focus:border-accent-gold transition-all outline-none" placeholder="https://deployment-node-01.io" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-700 text-lg">sensors</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-accent-gold hover:bg-accent-gold/90 text-deep-navy font-black text-sm uppercase tracking-[0.2em] rounded-lg transition-all transform active:scale-[0.98] shadow-[0_0_20px_rgba(212,175,55,0.3)] mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">send</span>
+                    Submit Intel
+                </button>
+</section>
+</main>
+<!-- Footer / Navigation -->
+<footer class="relative z-20">
+<!-- Secure Uplink Bar -->
+<div class="bg-neon-blue/10 border-t border-neon-blue/30 py-2 px-6 flex justify-between items-center overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-neon-blue">security</span>
+<span class="text-[10px] font-bold tracking-widest text-neon-blue uppercase">Secure Uplink Established</span>
+</div>
+<span class="text-[8px] font-mono text-neon-blue/50 tracking-tighter">SIGNAL: 100% // ENCRYPTION: active</span>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="flex justify-around items-center bg-deep-navy/90 backdrop-blur-xl border-t border-white/5 px-4 pb-8 pt-4">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Ops</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-accent-gold" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Mission</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Comms</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+</footer>
+<!-- Decorative Corners on Terminal -->
+<div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-neon-blue/30 pointer-events-none"></div>
+<div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-neon-blue/30 pointer-events-none"></div>
+<div class="absolute bottom-[140px] left-4 w-4 h-4 border-b-2 border-l-2 border-neon-blue/30 pointer-events-none"></div>
+<div class="absolute bottom-[140px] right-4 w-4 h-4 border-b-2 border-r-2 border-neon-blue/30 pointer-events-none"></div>
+</div>
+</body></html>

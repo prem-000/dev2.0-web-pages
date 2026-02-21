@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kalki Command Center - Mission Select</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0B0F1A",
+                        "surface": "#141B2D",
+                        "gold": "#D4AF37",
+                        "neon-blue": "#00E0FF",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .mission-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+            border-color: #00E0FF;
+        }
+        .glass-panel {
+            background: rgba(20, 27, 45, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .scanner-line {
+            background: linear-gradient(to bottom, transparent, #00E0FF, transparent);
+            height: 100%;
+            width: 2px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0.3;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col bg-background-dark">
+<!-- Header Navigation -->
+<header class="border-b border-white/10 glass-panel sticky top-0 z-50">
+<div class="flex items-center justify-between px-4 h-16 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-white/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-neon-blue">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="text-xs font-bold tracking-[0.2em] text-gold uppercase">Kalki Command</h1>
+<p class="text-[10px] text-neon-blue/70 font-medium">SYSTEM STATUS: OPTIMAL</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end mr-4">
+<span class="text-[10px] text-slate-400">COORDINATES</span>
+<span class="text-xs font-mono text-neon-blue">34.0522° N, 118.2437° W</span>
+</div>
+<button class="flex items-center justify-center p-2 rounded-lg bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-xl">notifications_active</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 relative overflow-hidden">
+<!-- Cinematic Background Asset -->
+
+<div class="relative z-10 max-w-7xl mx-auto px-4 py-8">
+<!-- Hero Title Section -->
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-5xl font-black text-white tracking-tight mb-4 uppercase italic">
+                    Problem <span class="text-gold">Selection</span>
+</h2>
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="material-symbols-outlined text-red-500 text-sm">warning</span>
+<p class="text-red-400 text-sm font-medium tracking-wide uppercase">Actions are irreversible once initiated</p>
+</div>
+<p class="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
+                    Select an operational sector to begin tactical deployment. Each mission carries unique environmental hazards and strategic objectives.
+                </p>
+</div>
+<!-- Mission Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+<!-- Mission Card 1 -->
+<div class="mission-card group relative bg-surface border border-white/10 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-gold font-bold text-xl uppercase tracking-tight">Urban Reconnaissance</h3>
+<span class="px-2 py-1 rounded bg-black/50 border border-red-600/50 text-[10px] font-bold text-red-500 uppercase tracking-widest">Class S / Critical</span>
+</div>
+<p class="text-[#E6E6E6] text-sm leading-relaxed mb-6 flex-grow">
+        Infiltrate the Neo-Delhi sector and extract encrypted data nodes from the central hub. Tactical awareness is mandatory for this high-risk extraction.
+    </p>
+<div class="flex items-center justify-between py-4 border-y border-white/5 mb-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Est. Duration</span>
+<span class="text-xs text-neon-blue font-mono">14:00:00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500 uppercase">Resources</span>
+<span class="text-xs text-neon-blue font-mono">Tier-3 Unit</span>
+</div>
+</div>
+<button class="w-full py-3 border border-gold text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-background-dark transition-colors">
+        Select Mission
+    </button>
+</div>
+</div>
+<!-- Mission Card 2 -->
+<div class="mission-card group relative bg-surface border border-white/10 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-gold font-bold text-xl uppercase tracking-tight">Network Breach</h3>
+<span class="px-2 py-1 rounded bg-black/50 border border-orange-500/50 text-[10px] font-bold text-orange-500 uppercase tracking-widest">Moderate Risk</span>
+</div>
+<p class="text-[#E6E6E6] text-sm leading-relaxed mb-6 flex-grow">
+        Establish a secure uplink and bypass the firewall protocols of the rival command structure. Requires advanced cryptographic sequences.
+    </p>
+<div class="flex items-center justify-between py-4 border-y border-white/5 mb-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Est. Duration</span>
+<span class="text-xs text-neon-blue font-mono">02:45:00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500 uppercase">Resources</span>
+<span class="text-xs text-neon-blue font-mono">Cypher Core</span>
+</div>
+</div>
+<button class="w-full py-3 border border-gold text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-background-dark transition-colors">
+        Select Mission
+    </button>
+</div>
+</div>
+<!-- Mission Card 3 -->
+<div class="mission-card group relative bg-surface border border-white/10 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-gold font-bold text-xl uppercase tracking-tight">Satellite Alignment</h3>
+<span class="px-2 py-1 rounded bg-black/50 border border-green-500/50 text-[10px] font-bold text-green-500 uppercase tracking-widest">Routine Op</span>
+</div>
+<p class="text-[#E6E6E6] text-sm leading-relaxed mb-6 flex-grow">
+        Recalibrate the orbital array to restore global communication channels. Standard operational procedure with low hostile presence.
+    </p>
+<div class="flex items-center justify-between py-4 border-y border-white/5 mb-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Est. Duration</span>
+<span class="text-xs text-neon-blue font-mono">00:30:00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500 uppercase">Resources</span>
+<span class="text-xs text-neon-blue font-mono">Standard</span>
+</div>
+</div>
+<button class="w-full py-3 border border-gold text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-background-dark transition-colors">
+        Select Mission
+    </button>
+</div>
+</div>
+<!-- Mission Card 4 -->
+<div class="mission-card group relative bg-surface border border-white/10 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-gold font-bold text-xl uppercase tracking-tight">Neural Override</h3>
+<span class="px-2 py-1 rounded bg-black/50 border border-red-600/50 text-[10px] font-bold text-red-500 uppercase tracking-widest">Class S / Critical</span>
+</div>
+<p class="text-[#E6E6E6] text-sm leading-relaxed mb-6 flex-grow">
+        Deploy nanites to the mainframe to prevent system-wide catastrophic failure. High precision required to avoid permanent data corruption.
+    </p>
+<div class="flex items-center justify-between py-4 border-y border-white/5 mb-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Est. Duration</span>
+<span class="text-xs text-neon-blue font-mono">08:15:00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500 uppercase">Resources</span>
+<span class="text-xs text-neon-blue font-mono">Bio-Tech Unit</span>
+</div>
+</div>
+<button class="w-full py-3 border border-gold text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-background-dark transition-colors">
+        Select Mission
+    </button>
+</div>
+</div>
+<!-- Mission Card 5 -->
+<div class="mission-card group relative bg-surface border border-white/10 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-gold font-bold text-xl uppercase tracking-tight">Industrial Sabotage</h3>
+<span class="px-2 py-1 rounded bg-black/50 border border-orange-500/50 text-[10px] font-bold text-orange-500 uppercase tracking-widest">Moderate Risk</span>
+</div>
+<p class="text-[#E6E6E6] text-sm leading-relaxed mb-6 flex-grow">
+        Neutralize the enemy's production capability in the northern industrial zone. Heavy demolition expertise required for sector clearance.
+    </p>
+<div class="flex items-center justify-between py-4 border-y border-white/5 mb-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Est. Duration</span>
+<span class="text-xs text-neon-blue font-mono">05:20:00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500 uppercase">Resources</span>
+<span class="text-xs text-neon-blue font-mono">Demo Team</span>
+</div>
+</div>
+<button class="w-full py-3 border border-gold text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-background-dark transition-colors">
+        Select Mission
+    </button>
+</div>
+</div>
+<!-- Mission Card 6 (Empty/Coming Soon) -->
+<div class="group relative bg-surface/30 border border-white/10 rounded-xl overflow-hidden flex flex-col items-center justify-center p-8 opacity-50 border-solid">
+<div class="flex flex-col items-center justify-center p-8 h-full min-h-[300px]">
+<span class="material-symbols-outlined text-slate-700 text-4xl mb-4">lock</span>
+<h3 class="text-slate-600 font-bold text-sm uppercase tracking-widest">Sector Locked</h3>
+<p class="text-[10px] text-slate-700 mt-2">Complete remaining objectives to authorize access</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="border-t border-white/10 bg-surface/90 backdrop-blur-md px-4 pb-4 pt-2 safe-area-bottom">
+<div class="max-w-md mx-auto flex justify-between gap-2">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-white group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-90">home</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Base</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-neon-blue group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-90" style="font-variation-settings: 'FILL' 1">target</span>
+<p class="text-[10px] font-bold leading-normal tracking-wider uppercase">Missions</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-white group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-90">monitoring</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Intel</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-white group" href="#">
+<span class="material-symbols-outlined transition-transform group-active:scale-90">settings</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">System</p>
+</a>
+</div>
+</nav>
+</body></html>
